@@ -2,6 +2,7 @@
 
 namespace Fromholdio\Errored;
 
+use Psr\Log\LoggerInterface;
 use SilverStripe\CMS\Controllers\ContentController;
 use SilverStripe\CMS\Controllers\ModelAsController;
 use SilverStripe\CMS\Model\SiteTree;
@@ -218,6 +219,9 @@ class Errored extends Controller
             );
         }
         catch (\Throwable $throw) {
+            Injector::inst()->get(LoggerInterface::class)->error('Errored::writeStaticFile(): ' . $throw->getMessage(), [
+                'exception' => $throw,
+            ]);
             return false;
         }
         return true;
